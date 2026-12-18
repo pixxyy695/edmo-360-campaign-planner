@@ -232,7 +232,7 @@ Use two terminals from the project root. Python 3.12 and Node.js 20+ are expecte
 Windows PowerShell:
 
 ```powershell
-python -m venv backend\.venv
+py -3.12 -m venv backend\.venv
 backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
 backend\.venv\Scripts\uvicorn app.main:app --reload --app-dir backend
 npm install --prefix frontend
