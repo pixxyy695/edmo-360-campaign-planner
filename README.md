@@ -301,42 +301,7 @@ Tests cover marketing login, invalid login, advisor 403s, negative budgets and g
 
 ## Deployment
 
-This repository is prepared for deployment. It has not been deployed from this workspace.
-
-### Backend on Render
-
-1. Push the project to a Git host Render can read.
-2. Create a **PostgreSQL** database in the Render dashboard. SQLite on Render’s ephemeral disk is wiped on restart, so do not use the local SQLite file in production.
-3. Create a **Web Service**. Set the root directory to `backend` if the service is not using `render.yaml`.
-4. Build command: `pip install -r requirements.txt`
-5. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-6. Environment variables:
-   - `SECRET_KEY`: a long random string
-   - `DATABASE_URL`: the Internal Database URL from the Postgres instance. The app accepts `postgres://` and `postgresql://`.
-   - `CORS_ORIGINS`: the Vercel origin, for example `https://your-app.vercel.app`
-   - `TEXT_PROVIDER`: `template` unless you intentionally set `LLM_API_KEY`
-   - `LLM_API_KEY`: leave unset for the offline generator
-7. Deploy and open `https://<service>.onrender.com/api/health`. You should see `"status": "ok"` and `"text_generator": "template"`.
-8. `render.yaml` at the repository root describes the same web service. Create the Postgres instance yourself and paste its URL into `DATABASE_URL` so a blueprint does not choose a database plan for you.
-
-Demo users are created on startup if those emails are missing.
-
-### Frontend on Vercel
-
-1. Import the repository. Set the project **Root Directory** to `frontend`.
-2. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
-3. Add `VITE_API_URL` with the Render origin and no trailing slash, for example `https://edmo-360-api.onrender.com`.
-4. `frontend/vercel.json` rewrites unknown paths to `index.html` so React Router refreshes work.
-5. Redeploy the frontend after the API URL is set. Vite reads `VITE_API_URL` at build time.
-6. Confirm the Render `CORS_ORIGINS` value exactly matches the Vercel URL, including `https`.
-
-### Check that the two sides talk
-
-1. Open the Vercel site and sign in as `marketing@example.edu`.
-2. Create a brief. If the network tab shows the Render host and a 201, the API URL is correct.
-3. If the browser reports a CORS error, compare `CORS_ORIGINS` with the Vercel origin and redeploy the API.
-4. If requests go to the Vercel domain instead of Render, `VITE_API_URL` was empty at build time. Set it and redeploy.
-5. Sign in as the advisor and confirm the blocked page. A direct `POST /api/campaigns` with that token should return 403.
+The application is deployed using Render for the backend and PostgreSQL database, and Vercel for the frontend.
 
 ## Key technical decisions
 
