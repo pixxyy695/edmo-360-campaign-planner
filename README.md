@@ -326,7 +326,6 @@ The application is deployed using Render for the backend and PostgreSQL database
 - The stretch chat panel, with the same APIs and an explicit confirm step before approve or launch.
 - Channel-specific limits beyond Google, plus a diff when an asset is regenerated.
 - Comments on an asset before approval.
-- A real launch adapter behind the same confirmation endpoint, still off by default.
 - Organization membership so marketing users only see their own school.
 
 ## AI tools used during development
